@@ -234,7 +234,7 @@ button:focus-visible, a:focus-visible {
   <p class="count" id="page-count"></p>
   <div id="catalog">
     <noscript>
-      <p class="notice">目录脚本没有运行。可以直接打开 <a href="transformer.html">Transformer 拆解手账</a>。</p>
+      <p class="notice">目录脚本没有运行。可以直接打开 <a href="transformer/index.html">Transformer 拆解手账</a>。</p>
     </noscript>
   </div>
   <footer class="footer">
@@ -285,7 +285,7 @@ function renderCatalog() {
     const note = element("p", "notice");
     note.append("目录没有载入。可以直接打开 ");
     const link = element("a", "", "Transformer 拆解手账");
-    link.href = "transformer.html";
+    link.href = "transformer/index.html";
     note.append(link, "。");
     showNotice(note);
     return;

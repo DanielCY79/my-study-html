@@ -17,9 +17,25 @@
   }
   if (!Array.isArray(pages) || pages.length < 2) return;
 
-  function samePage(href) {
+  var scriptSrc = document.currentScript ? document.currentScript.src : "";
+  var siteBase = scriptSrc ? new URL("./", scriptSrc).href : window.location.href;
+
+  function resolveHref(href) {
     try {
-      return new URL(href, window.location.href).pathname === window.location.pathname;
+      return new URL(href, siteBase).href;
+    } catch (error) {
+      return href;
+    }
+  }
+
+  function normalizePath(pathname) {
+    return pathname.replace(/\/index\.html?$/i, "/");
+  }
+
+  function samePage(resolvedHref) {
+    try {
+      return normalizePath(new URL(resolvedHref, window.location.href).pathname) ===
+        normalizePath(window.location.pathname);
     } catch (error) {
       return false;
     }
@@ -53,9 +69,10 @@
   pages.forEach(function (page) {
     var item = document.createElement("li");
     var link = document.createElement("a");
-    link.href = page.href;
+    var targetHref = resolveHref(page.href);
+    link.href = targetHref;
     link.textContent = page.title;
-    if (samePage(page.href)) link.setAttribute("aria-current", "page");
+    if (samePage(targetHref)) link.setAttribute("aria-current", "page");
     item.appendChild(link);
     list.appendChild(item);
   });
